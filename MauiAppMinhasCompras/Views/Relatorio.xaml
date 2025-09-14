@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMinhasCompras.Views.Relatorio"
+             Title="Relatório de Compras"
+             BackgroundColor="#F4F6F7">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label Text="🔎Filtrar Produtos por Período"
+               FontSize="30"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="#2E4053"/>
+
+        <!-- Seletor de período -->
+        <HorizontalStackLayout Spacing="10">
+            <VerticalStackLayout>
+                <Label Text="Data Inicial" FontAttributes="Bold" BackgroundColor="#2E86C1"
+                        TextColor="Black"
+                        HeightRequest="45"/>
+                <DatePicker x:Name="dt_inicial" FontAttributes="Bold" BackgroundColor="#2E86C1"
+                        TextColor="Black"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout>
+                <Label Text="Data Final" FontAttributes="Bold" BackgroundColor="#2E86C1"
+                        TextColor="Black"
+                        HeightRequest="45"/>
+                <DatePicker x:Name="dt_final" FontAttributes="Bold" BackgroundColor="#2E86C1"
+                        TextColor="Black"/>
+            </VerticalStackLayout>
+        </HorizontalStackLayout>
+
+        <Button Text="Filtrar"
+                Clicked="OnFiltrarClicked"
+                BackgroundColor="#2E86C1"
+                TextColor="Black"
+                CornerRadius="8"
+                HeightRequest="45"/>
+
+        <!-- Lista de resultados -->
+        <CollectionView x:Name="RelatorioList"
+                        EmptyView="Nenhum produto encontrado para este período.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5"
+                           Padding="10"
+                           CornerRadius="8"
+                           BorderColor="#2E86C1"
+                           BackgroundColor="Aquamarine">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Descricao}" FontSize="18" FontAttributes="Bold" TextColor="#2C3E50"/>
+                            <Label Text="{Binding DataCadastro, StringFormat='Data: {0:dd/MM/yyyy}'}" FontSize="14" TextColor="#7B7D7D"/>
+                            <Label Text="{Binding Quantidade, StringFormat='Quantidade: {0}'}" FontSize="14"/>
+                            <Label Text="{Binding Total, StringFormat='Total: {0:C2}'}" FontSize="14" TextColor="#117A65"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

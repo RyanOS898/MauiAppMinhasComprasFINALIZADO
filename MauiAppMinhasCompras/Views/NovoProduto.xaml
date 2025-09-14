@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
+             x:Class="MauiAppMinhasCompras.Views.NovoProduto"
+             Title="Novo Produto">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Salvar" Clicked="ToolbarItem_Clicked" />
+    </ContentPage.ToolbarItems>
+
+    <VerticalStackLayout Spacing="10" Padding="10">
+
+        <!-- Descrição -->
+        <Label Text="Descrição do Produto:" 
+               FontSize="16"
+               TextColor="#2E4053"
+               FontAttributes="Bold"/>
+        <Entry x:Name="txt_descricao"
+               Placeholder="Ex: Arroz"
+               BackgroundColor="White"
+               TextColor="Black"
+               PlaceholderColor="#7B7D7D"
+               HeightRequest="45"
+               Margin="0,5"/>
+
+        <!-- Quantidade -->
+        <Label Text="Quantidade:"
+               FontSize="16"
+               TextColor="#2E4053"
+               FontAttributes="Bold"/>
+        <Entry x:Name="txt_quantidade" 
+               Keyboard="Numeric"
+               Placeholder="Ex: 2"
+               BackgroundColor="White"
+               TextColor="Black"
+               PlaceholderColor="#7B7D7D"
+               HeightRequest="45"
+               Margin="0,5"/>
+
+        <!-- Preço -->
+        <Label Text="Preço Unitário:"
+               FontSize="16"
+               TextColor="#2E4053"
+               FontAttributes="Bold"/>
+        <Entry x:Name="txt_preco" 
+               Keyboard="Numeric"
+               Placeholder="Ex: 5,99"
+               BackgroundColor="White"
+               TextColor="Black"
+               PlaceholderColor="#7B7D7D"
+               HeightRequest="45"
+               Margin="0,5"/>
+
+        <!-- NOVO CAMPO: Data da Compra -->
+        <Label Text="Data da Compra:"
+               FontSize="16"
+               TextColor="#2E4053"
+               FontAttributes="Bold"/>
+        <DatePicker x:Name="dt_dataCompra"
+                    BackgroundColor="White"
+                    TextColor="Black"
+                    Date="{x:Static sys:DateTime.Now}"
+                    Format="dd/MM/yyyy"
+                    HeightRequest="45"
+                    Margin="0,5"/>
+    </VerticalStackLayout>
+</ContentPage>
